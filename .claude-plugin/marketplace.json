@@ -1,0 +1,5 @@
+{
+  "name": "eliuds-recipe",
+  "owner": { "name": "Eliud" },
+  "plugins": [{ "name": "eliuds-recipe", "source": "./", "description": "Seamless motion design in code that looks designed, not generated." }]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "eliuds-recipe",
+  "version": "0.2.0",
+  "description": "Seamless motion design in code that looks designed, not generated.",
+  "author": { "name": "Eliud" },
+  "license": "MIT",
+  "keywords": ["motion-design", "motion-graphics", "video", "animation", "launch-video", "explainer"]
+}

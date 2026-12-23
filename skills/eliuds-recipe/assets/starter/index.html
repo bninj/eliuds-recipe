@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<title>Film</title>
+<style>
+  /* Put your font file in this folder and name it here. Never leave the default: the font is half of the character. */
+  /* @font-face { font-family: Film; src: url(font.woff2) format("woff2"); font-weight: 400 700; } */
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; font-family: Film, Georgia, serif; font-weight: 600; }
+  #ground { position: absolute; inset: 0; }
+  #world, #words { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  #world > *, #words > * { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .line { font-size: 140px; letter-spacing: -0.035em; line-height: 1; white-space: nowrap; }
+</style>
+<div id="ground"></div>
+<div id="world"><div id="thing"></div></div>
+<div id="words">
+  <div class="line" id="first" data-say>One thing here.</div>
+  <div class="line" id="second" data-say>One thing there.</div>
+</div>
+<script src="kit.js"></script>
+<script src="film.js"></script>
+</html>
