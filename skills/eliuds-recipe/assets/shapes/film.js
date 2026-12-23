@@ -103,20 +103,21 @@ Stage.make({
       if (lift > 0) { const w = lerp(PHONE[0], len(RUN), skin), d = lerp(PHONE[1], 0.5, skin); hero.box(w, d, lerp(0.46, 0.25, skin), { tall: lerp(H, 0.22, skin), edge: lerp(0.1, 0.07, skin) }); x = X0 + lerp(0, -1.05 + len(RUN) / 2, skin); z = lerp(0, rowZ(RUN), skin); y = lerp(H / 2, top + 0.11, skin) + 0.72 * lift * (1 - skin ** 2); }
     }
     s.names[2].position.set(tx - tw / 2 + 1.15, H + 0.02, td / 2 - 0.6); s.names.forEach((q, i) => { q.shown = seg(t, [AT.wide + 0.42, AT.square + 0.2, AT.tall + 0.2][i], [AT.wide + 0.72, AT.square + 0.45, AT.tall + 0.45][i], soft); q.visible = q.shown > 0 && t < AT.merge + 0.3; q.material.opacity = 1 - seg(t, AT.merge - 0.02, AT.merge + 0.12); });
-    s.phone.mesh.visible = t > AT.merge + 0.6 && t < 7.62; if (s.phone.mesh.visible) { const w = lerp(PHONE[0] - 0.03, 74, flat); s.phone.box(w, lerp(PHONE[1] - 0.03, 74, flat), lerp(0.45, 5, flat), { tall: H - 0.012, edge: 0.1 }); s.phone.mesh.position.set(X0, H / 2 - 0.006 - (H - top), 0); }
+    s.phone.mesh.visible = t > AT.merge + 0.6 && t < 7.62; if (s.phone.mesh.visible) { const w = lerp(PHONE[0] - 0.03, 74, flat); s.phone.box(w, lerp(PHONE[1] - 0.03, 74, flat), lerp(0.45, 5, flat), { tall: H - 0.012, edge: 0.1 }); s.phone.mesh.position.set(X0, H / 2 - 0.006 - (H - top), 0); s.phone.mesh.material.roughness = lerp(0.45, 0.97, seg(t, AT.floor + 0.05, AT.floor + 0.4, soft)); } // as matt as the floor before it is the floor
 
     // The puck rises out of the wide screen, runs, jumps twice, and lies down as the first line.
     const run1 = seg(t, AT.puck + 0.12, AT.square, (p) => p ** 1.7), j1 = seg(t, AT.square, AT.square + 0.26), run2 = seg(t, AT.square + 0.26, AT.tall, (p) => p ** 1.5), j2 = seg(t, AT.tall, AT.tall + 0.28), home = seg(t, AT.merge - 0.1, AT.merge + 0.6, travel);
     puck.visible = t > AT.puck - 0.12 && t < AT.ball + 0.6; if (t < AT.skin + 0.1) { const R = 0.34, px = t < AT.square ? lerp(-WIDE[0] / 2 + 0.75, WIDE[0] / 2 - R, run1) : t < AT.tall ? lerp(lerp(WIDE[0] / 2 - R, SX - 1.1, j1), SX + SQUARE[0] / 2 - R, run2) : lerp(SX + SQUARE[0] / 2 - R, X0, seg(j2, 0, 1)); s.puck.box(lerp(2 * R, 0.5, home), lerp(2 * R, 0.5, home), 0.4, { tall: 0.24, edge: 0.07 }); puck.position.set(lerp(px, X0 - 0.8, home), H + 0.12 - 0.26 * (1 - spring(t - AT.puck + 0.12, 3, 0.6)) + 0.75 * flight(j1) + 0.85 * flight(j2) + 0.72 * lift, lerp(-0.45, rowZ(0), home)); }
 
     // ---- 4. lines, columns, letters: the same seven solids ----
-    const jump = seg(t, AT.ball, AT.hit), sunk = (i) => seg(t, AT.ball + 0.05 + Math.abs(i - RUN) * 0.03, AT.ball + 0.6, ease.leave);
+    const jump = seg(t, AT.ball, AT.hit), sunk = (i) => seg(t, AT.ball + 0.04 + Math.abs(i - RUN) * 0.055, AT.ball + 0.4 + Math.abs(i - RUN) * 0.055, soft); // outwards from the gap the ball left
     for (let i = 0; i < 7; i++) {
       const it = i === RUN ? hero : s.rows[i], o = it.mesh, p = stand(i), L = len(i); if (i && i !== RUN) o.visible = inRows && sunk(i) < 1; if (i === 0) o.visible = puck.visible && sunk(0) < 1; if (!inRows || t >= AT.ball + 0.7) { if (i === 0 ? t >= AT.ball + 0.7 : i !== RUN) o.visible = false; continue; }
       if (i === 0 && t < AT.skin + 0.1) continue;
       if (i === RUN && (p <= 0 || t >= AT.ball)) { if (t >= AT.ball) continue; continue; }
       const k = seg(t, AT.type + i * 0.05, AT.type + i * 0.05 + 0.62, travel), wave = Math.exp(-(((t - AT.surge - i * 0.085) / 0.16) ** 2)), tall = lerp(lerp(0.22, high(i), p), H, k) + 1.9 * wave * k, px = lerp(lerp(X0 - 1.05 + L / 2, colX(i), p), letterX(i), k), pz = lerp(rowZ(i), 0, p), w = lerp(L, 0.92, p);
       if (k <= 0) it.box(w, lerp(0.5, 0.92, p), lerp(0.25, 0.14, p), { tall, edge: 0.07 }); else it.form(C.carve(s.block, s.glyphs[i], k), s.block, 0, { tall, edge: 0.05, fine: 96, id: k >= 1 ? `g${i}` : "" });
+      if (i !== RUN) o.material.color.set(mix(WHITE, INK, clamp((sunk(i) - 0.45) / 0.5))); // by the time it is level with the floor it is the floor
       const land = 0.12 * (t < AT.type ? knock(t - AT.stand - i * 0.065 - 0.7, 3, 9) : 0), arc = 0.7 * flight(seg(p, 0, 1)) * (1 - k); o.scale.set(1, 1 - land, 1);
       const at = [px, top + (tall / 2) * (1 - land) + arc - sunk(i) * (H + 0.1) + (i === 0 ? 0.73 * (1 - seg(t, AT.skin + 0.18, AT.skin + 0.4, ease.leave)) : 0), pz]; if (i === RUN) [x, y, z] = at; else o.position.set(...at);
     }
