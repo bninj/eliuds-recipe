@@ -88,7 +88,7 @@ Stage.make({
     const wide = m, square = s.square.mesh, puck = s.puck.mesh, merge = seg(t, AT.merge, AT.merge + 0.62, travel), joined = AT.merge + 0.62;
     square.visible = t >= AT.square && merge < 0.97; const kick = (at) => spring(t - at, 2.1, 0.74);
     if (t >= AT.wide && t < joined) { const p = seg(t, AT.wide, AT.wide + 0.5, travel); if (p < 1) hero.form(s.forms[3], C.box(...WIDE, lerp(1.6, 0.34, p)), p, { tall: H, edge: 0.1, fine: 150 }); else hero.box(lerp(WIDE[0], 2, merge), lerp(WIDE[1], 4, merge), 0.34, { tall: H - 0.06 * merge, edge: 0.1 }); x = lerp(0, X0, merge) - 0.07 * knock(t - AT.square, 3, 7); y = H / 2 + 0.5 * flight(seg(t, AT.wide, AT.wide + 0.5)) - 0.04 * merge; }
-    const sq = kick(AT.square); if (square.visible) { s.square.box(lerp(SQUARE[0], 2.2, merge), lerp(SQUARE[1], 4.2, merge), 0.3, { tall: H - 0.02 - 0.03 * merge, edge: 0.1 }); square.position.set(lerp(lerp(WIDE[0] / 2 - SQUARE[0] / 2 - 0.02, SX, sq), X0, merge) - 0.06 * knock(t - AT.tall, 3, 7), H / 2 - 0.01, 0); }
+    const sq = kick(AT.square); if (square.visible) { s.square.box(lerp(SQUARE[0], 2.2, merge), lerp(lerp(3.15, SQUARE[1], clamp(sq) ** 3), 4.2, merge), 0.3, { tall: H - 0.02 - 0.03 * merge, edge: 0.1 }); square.position.set(lerp(lerp(WIDE[0] / 2 - SQUARE[0] / 2 - 0.02, SX, sq), X0, merge) - 0.06 * knock(t - AT.tall, 3, 7), H / 2 - 0.01, 0); }
     s.names[0].position.set(x - WIDE[0] / 2 + 1.15, H + 0.003, WIDE[1] / 2 - 0.55); s.names[1].position.set(square.position.x - SQUARE[0] / 2 + 0.85, H + 0.003, SQUARE[1] / 2 - 0.55);
 
     // ---- 3. all three slide into one, which grows into a phone and then shrinks into one line of it ----
@@ -96,7 +96,8 @@ Stage.make({
     const flat = seg(t, AT.floor, AT.floor + 0.75, (p) => p ** 2.4), top = H * (1 - seg(t, AT.floor, AT.floor + 0.85, soft)); // the phone becomes the floor
     const len = (i) => lerp(0.5, 2.55 * WEEK[i], spring(t - AT.rows - i * 0.045, 2.2, 0.8)), stand = (i) => seg(t, AT.stand + i * 0.065, AT.stand + i * 0.065 + 0.75, travel), high = (i) => 4.3 * lerp(WEEK[i], NEXT[i], spring(t - AT.dance - (6 - i) * 0.05, 1.7, 0.72));
     const inRows = t >= AT.skin + 0.09, isType = (i) => t >= AT.type + i * 0.05;
-    const out = kick(AT.tall), tx = lerp(SX + SQUARE[0] / 2 - TALL[0] / 2 - 0.02, X0, out), slab = [tw, lerp(lerp(3.2, TALL[1], clamp(out)), PHONE[1], grow), lerp(0.3, 0.46, grow), { tall: H + 0.012, edge: 0.1 }]; s.tall.mesh.visible = t >= AT.tall && t < joined; if (s.tall.mesh.visible) { s.tall.box(...slab); s.tall.mesh.position.set(tx, H / 2 + 0.006, 0); }
+    const over = lerp(H - 0.06, H + 0.012, seg(t, AT.tall + 0.36, AT.tall + 0.6, soft)); // comes out from under the square, ends above it
+    const out = kick(AT.tall), tx = lerp(SX + SQUARE[0] / 2 - TALL[0] / 2 - 0.02, X0, out), slab = [tw, lerp(lerp(3.15, TALL[1], clamp(out) ** 2), PHONE[1], grow), lerp(0.3, 0.46, grow), { tall: over, edge: 0.1 }]; s.tall.mesh.visible = t >= AT.tall && t < joined; if (s.tall.mesh.visible) { s.tall.box(...slab); s.tall.mesh.position.set(tx, over / 2, 0); }
     if (t >= joined && t < AT.ball) {
       x = tx; hero.box(...slab); y = H / 2 + 0.006;
       if (lift > 0) { const w = lerp(PHONE[0], len(RUN), skin), d = lerp(PHONE[1], 0.5, skin); hero.box(w, d, lerp(0.46, 0.25, skin), { tall: lerp(H, 0.22, skin), edge: lerp(0.1, 0.07, skin) }); x = X0 + lerp(0, -1.05 + len(RUN) / 2, skin); z = lerp(0, rowZ(RUN), skin); y = lerp(H / 2, top + 0.11, skin) + 0.72 * lift * (1 - skin ** 2); }

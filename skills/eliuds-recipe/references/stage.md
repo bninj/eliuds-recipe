@@ -28,7 +28,7 @@ Use the stage when a film must feel expensive: launch films, product films, logo
 ## Start
 
 ```bash
-cp -r SKILL/assets/stage my-film      # index.html, film.js, kit.js, stage.js, three.js
+cp -r SKILL/assets/stage my-film      # index.html, film.js, kit.js, stage.js, clay.js, three.js
 ```
 
 `Stage.make({ size, duration, handovers, samples, setup, draw })`. `setup(s)` builds the scene once. `draw(t, s)` puts everything in place for time `t`. The tools from `kit.js` (`Film.seg`, `ease`, `spring`, `curve`) work here too. For a full example, read `assets/sunside/film.js`. Open its `index.html` to watch it.
@@ -42,6 +42,7 @@ cp -r SKILL/assets/stage my-film      # index.html, film.js, kit.js, stage.js, t
 | `s.ink(w, d, paint, { say, high })` | Type or a picture printed on a surface. `paint(ctx)` is ordinary canvas drawing |
 | `ink.shown = p` | The sun prints the words from left to right as `p` goes from 0 to 1. Use it for a line that must wait for its cause |
 | `s.letter(path, size, depth)` | A solid letter. Get the path from `scripts/outline.mjs` |
+| `Clay.solid(s, { color })` | One solid that melts into any other form: see [clay.md](clay.md) |
 | `s.T` | Three.js, for any other shape |
 | `s.camera`, `s.sun`, `s.sky`, `s.look`, `s.shade` | Everything `draw` may change. The comments in `stage.js` say what each number is |
 
@@ -131,4 +132,5 @@ A computer with a graphics card renders this in minutes. Without one, a 15 secon
 | Saw teeth on shadows | Make `shade.wide` smaller: only as wide as what is in the picture |
 | Shadow missing far away | `shade.wide` is too small, or `sun.far` is shorter than the way to the thing that throws it |
 | A bright line under things | Sink them by the size of the rim |
+| Ink is grey on bright paper | Lower `look.bloom` to about 0.03 while the words are read |
 | It looks like a toy | The lens is too wide, or the rims are too round for the size of the thing |

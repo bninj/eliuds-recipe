@@ -74,13 +74,14 @@ Make one still that is beautiful with no movement at all before you animate anyt
 cp -r SKILL/assets/stage my-film        # or assets/starter, for a flat film
 ```
 
-Open `my-film/index.html` in a browser to watch it: space pauses, arrows step one frame. [kit.md](references/kit.md) explains the tools in `kit.js`, which both kinds of film use. `assets/sunside` is a finished film: read its `film.js` before your first stage film, for how it is made, and do not copy its idea or its look. Read these when you reach them:
+Open `my-film/index.html` in a browser to watch it: space pauses, arrows step one frame. [kit.md](references/kit.md) explains the tools in `kit.js`, which both kinds of film use. Two finished films show how it is done: `assets/sunside` (a product and its idea) and `assets/shapes` (one thing that keeps changing). Read the `film.js` of the nearer one before your first stage film, and do not copy its idea or its look. Read these when you reach them:
 
 | When you are | Read |
 |---|---|
 | timing anything, or moving a camera | [timing.md](references/timing.md) |
 | putting words on screen | [words.md](references/words.md) |
 | showing an app, a site or any screen | [product.md](references/product.md) |
+| turning one thing into another on the stage | [clay.md](references/clay.md) |
 | drawing a person or a creature | [character.md](references/character.md) |
 | making it vertical, adding sound, or ending it | [formats.md](references/formats.md) |
 | choosing motion for an app or website, not a film | [interface.md](references/interface.md) |
