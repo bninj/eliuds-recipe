@@ -25,13 +25,13 @@ Generic motion stops, cuts, and starts again. This skill makes the opposite:
 The repository is private for now, so sign in to GitHub on your computer first.
 
 ```bash
-npx skills add bninj/eliuds-bottle-of-water
+npx skills add bninj/eliuds-recipe
 ```
 
 As a Claude Code plugin:
 
 ```
-/plugin marketplace add bninj/eliuds-bottle-of-water
+/plugin marketplace add bninj/eliuds-recipe
 /plugin install eliuds-bottle-of-water@eliuds-bottle-of-water
 ```
 
