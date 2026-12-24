@@ -1,4 +1,4 @@
-/* ELIUD's bottle of water: the liquid kit. Load it after kit.js. Everything is a function of time, so any frame can be drawn alone.
+/* Eliud's bottle of water: the liquid kit. Load it after kit.js. Everything is a function of time, so any frame can be drawn alone.
    The idea: one body of water. It is never born and never vanishes, it is only poured into the next container. */
 (function (g) {
   const { clamp, lerp, seg, ease, mix } = Film, n = (v) => Math.round(v * 100) / 100, smooth = (p) => ((p = clamp(p)), p * p * p * (p * (p * 6 - 15) + 10));

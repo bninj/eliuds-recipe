@@ -1,4 +1,4 @@
-/* ELIUD's bottle of water: the film kit. One picture = one function of time.
+/* Eliud's bottle of water: the film kit. One picture = one function of time.
    Film.make({ size, duration, handovers, draw }) registers the film. Everything else is maths and type. */
 (function (g) {
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));

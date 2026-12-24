@@ -1,4 +1,4 @@
-# ELIUD's bottle of water
+# Eliud's bottle of water
 
 **A motion design skill for coding agents. A film is one bottle of water: you pour it from scene to scene, and it never spills.**
 

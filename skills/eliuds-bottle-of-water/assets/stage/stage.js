@@ -1,4 +1,4 @@
-/* ELIUD's bottle of water: the stage. Real light, real lens, real shutter, for films with depth.
+/* Eliud's bottle of water: the stage. Real light, real lens, real shutter, for films with depth.
 
    Every frame is the average of many quick pictures. Between two pictures four things move a little: the clock (motion
    blur), the point on the lens (focus), the point on the sun (soft shadows) and the part of the sky that shines (soft

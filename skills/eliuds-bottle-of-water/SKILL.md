@@ -3,7 +3,7 @@ name: eliuds-bottle-of-water
 description: Makes seamless, liquid motion design in code, such as launch films, product explainers, animated logos and vertical clips, where one thing flows from scene to scene without a cut. Use when the user asks for a motion graphic, product or launch video, animated explainer, TikTok or Reel made from code, or says a video or animation feels generic, AI-made, jerky, cheap or like a slideshow. Also use to critique or repair existing motion, and to choose motion for an app or website.
 ---
 
-# ELIUD's bottle of water
+# Eliud's bottle of water
 
 **A film is one bottle of water. You pour it from one container into the next. It never appears, never vanishes, and never stops halfway.** Everything here serves that sentence.
 

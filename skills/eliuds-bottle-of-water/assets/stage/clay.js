@@ -1,4 +1,4 @@
-/* ELIUD's bottle of water: clay. One solid that melts from any form into any other, with a rounded rim and true edges.
+/* Eliud's bottle of water: clay. One solid that melts from any form into any other, with a rounded rim and true edges.
 
    A form is a function (x, z) => distance to its edge: below 0 inside, above 0 outside. Two forms mix by mixing the
    distances, so a disc can become a star, a letter with holes, or two pieces, and every step between is a clean solid.

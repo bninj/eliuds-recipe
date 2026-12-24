@@ -14,7 +14,7 @@ const B = {
   name: 12.0, //  the bottle gets its name
 };
 const DURATION = 15, LEFT = 150, TOP = 150, FLOOR = 1100;
-const SAY = [["One drop", 0.05], ["One button", B.swell - 0.05], ["One week", B.pour + 0.22], ["One wave", B.join + 0.2], ["One bottle", B.back - 0.04], ["ELIUD’s bottle of water", B.name]];
+const SAY = [["One drop", 0.05], ["One button", B.swell - 0.05], ["One week", B.pour + 0.22], ["One wave", B.join + 0.2], ["One bottle", B.back - 0.04], ["My bottle of water", B.name]];
 
 // The week. Seven columns that stand on the floor.
 const DAYS = "MTWTFSS", COL = [300, 430, 350, 520, 400, 610, 560].map((h, i) => ({ x: 960 + (i - 3) * 252, w: 176, h: h + FLOOR - 1080, r: 52 }));
@@ -25,7 +25,7 @@ const BOTTLE = { x: 1590, y: 560 };
 
 document.fonts.load("600 100px Host").then(() => {
   const dry = [], wet = [];
-  for (const [box, list, cls] of [[$("dry"), dry, ""], [$("wet"), wet, " wet"]]) SAY.forEach(([s, at], i) => { const e = document.createElement("div"); e.className = "line" + cls; if (!cls) { e.id = "say" + i; e.dataset.say = ""; } e.textContent = s; box.append(e); const last = i === SAY.length - 1; list.push([at, line(e, { x: LEFT, y: last ? 480 : i ? TOP : 430, s: last ? 0.67 : 1 })]); });
+  for (const [box, list, cls] of [[$("dry"), dry, ""], [$("wet"), wet, " wet"]]) SAY.forEach(([s, at], i) => { const e = document.createElement("div"); e.className = "line" + cls; if (!cls) { e.id = "say" + i; e.dataset.say = ""; } e.textContent = s; box.append(e); const last = i === SAY.length - 1; list.push([at, line(e, { x: LEFT, y: last ? 468 : i ? TOP : 430, s: last ? 0.76 : 1 })]); });
   const stop = { x: LEFT + dry[0][1].w + 26, y: 430 + 139, w: 38, h: 38, r: 19 };
 
   // The drop, until it reaches the floor: hanging, falling, full stop, button, column four.
