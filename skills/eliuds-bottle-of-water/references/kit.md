@@ -17,6 +17,7 @@ Film.make({
   duration: 14.8,                          // seconds
   handovers: [{ at: 2.7, carrier: "#button", how: "the start button opens into the map" }],
                                            // add secs: 1.6 if the move is longer than about a second
+  water: "#water",                         // the one body we follow, if there is one. seamless.mjs watches it
   draw(t) { /* set every style from t, and from nothing else */ },
 });
 ```

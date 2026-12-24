@@ -83,7 +83,7 @@ const TELLS = [
   [/backdrop-filter/, "frosted glass"], [/(box|text)-shadow:[^;]*0 0 \d{2,}px/, "a glow"],
   [/font-family:\s*["']?(Inter|Roboto|Arial|Helvetica|system-ui|sans-serif)\b/i, "a default font: choose one with a character that fits"], [/gradient\([^)]*#(6366f1|8b5cf6|a855f7|7c3aed|4f46e5|ec4899)/i, "the purple gradient"], [/feGaussianBlur|filter:\s*blur/, "a fake blur: render.mjs makes the real one"],
 ], tells = [];
-for (const f of fs.readdirSync(dir).filter((f) => /\.(html|css|js|mjs)$/.test(f) && !["kit.js", "stage.js", "three.js"].includes(f))) fs.readFileSync(path.join(dir, f), "utf8").split("\n").forEach((line, i) => { if (line.length < 5000) for (const [re, why] of TELLS) { const m = line.replace(/^\s*(\/\/|\*).*/, "").match(re); if (m) tells.push(`${f}:${i + 1} ${m[0].trim()}: ${why}`); } });
+for (const f of fs.readdirSync(dir).filter((f) => /\.(html|css|js|mjs)$/.test(f) && !["kit.js", "stage.js", "three.js", "water.js"].includes(f))) fs.readFileSync(path.join(dir, f), "utf8").split("\n").forEach((line, i) => { if (line.length < 5000) for (const [re, why] of TELLS) { const m = line.replace(/^\s*(\/\/|\*).*/, "").match(re); if (m) tells.push(`${f}:${i + 1} ${m[0].trim()}: ${why}`); } });
 say("No template habits in the files", tells);
 
 await browser.close(); const n = notes.filter(Boolean).length; console.log(n ? `\n${n} to look at.` : "\nReady to render."); process.exit(n ? 1 : 0);

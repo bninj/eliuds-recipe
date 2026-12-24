@@ -1,8 +1,18 @@
 {
-  "name": "eliuds-recipe",
-  "version": "0.2.0",
-  "description": "Seamless motion design in code that looks designed, not generated.",
-  "author": { "name": "Eliud" },
+  "name": "eliuds-bottle-of-water",
+  "version": "1.0.0",
+  "description": "Seamless, liquid motion design in code. One thing, poured from scene to scene.",
+  "author": {
+    "name": "ELIUD"
+  },
   "license": "MIT",
-  "keywords": ["motion-design", "motion-graphics", "video", "animation", "launch-video", "explainer"]
+  "keywords": [
+    "motion-design",
+    "motion-graphics",
+    "video",
+    "animation",
+    "launch-video",
+    "explainer",
+    "seamless"
+  ]
 }

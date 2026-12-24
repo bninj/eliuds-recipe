@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<title>Film</title>
+<style>
+  /* Put your font file in this folder and name it here. Never leave the default: the font is half of the character. */
+  /* @font-face { font-family: Film; src: url(font.woff2) format("woff2"); font-weight: 400 700; } */
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; background: #f4f4f4; color: #111; font-family: Film, Georgia, serif; font-weight: 600; }
+  svg.film, #words { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .line { font-size: 170px; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; width: max-content; }
+  #label { position: absolute; left: 0; top: 0; padding: 0 60px; font-size: 84px; line-height: 180px; color: #fff; white-space: nowrap; }
+</style>
+<div id="words">
+  <div class="line" id="a" data-say>One thing here</div>
+  <div class="line" id="b" data-say>One thing there</div>
+</div>
+<svg class="film" viewBox="0 0 1920 1080"><path id="water" /></svg>
+<div id="label">Open</div>
+<script src="kit.js"></script>
+<script src="water.js"></script>
+<script src="film.js"></script>
+</html>

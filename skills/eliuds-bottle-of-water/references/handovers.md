@@ -18,6 +18,7 @@ Freeze the film a tenth of a second before and after the join. **Point at the th
 
 | Carrier | How it goes | Good for |
 |---|---|---|
+| Poured | One body changes its container: a dot, a button, a card, a page. It splits into seven days and runs together again. See [water.md](water.md). | Almost everything |
 | A part becomes the whole | A button, a cell or a letter grows until it is the next place. What is inside shows only once it is big. | Opening a feature |
 | The whole becomes a part | The camera pulls back, and the full picture was one card on a wall, one window in a street. | Scale, endings |
 | Thrown | A thing leaves one scene at speed and lands in the next. The landing sets the next scene off. | Energy, cause and effect |

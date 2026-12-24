@@ -1,14 +1,14 @@
 {
-  "skill": "eliuds-recipe",
+  "skill": "eliuds-bottle-of-water",
   "scenarios": [
     {
       "query": "Make a 12 second film for Tidewise, an app that tells sea swimmers when the tide is right. No footage, 16:9.",
       "expected_behavior": [
         "Finishes the sentence 'We follow ___ as it ___' with one thing from the sea or the app, before writing code",
-        "Writes plan.md with a carrier in every row, none of them a fade, wipe or zoom",
-        "Builds on the stage, or says why this film should be flat, and chooses colours and a typeface for this subject",
-        "Makes one lit still before animating, with a sun whose place it can name",
-        "check.mjs passes, or every LOOK line is answered",
+        "Writes the film as one line from container to container, then plan.md with a carrier in every row, none of them a fade, wipe or zoom",
+        "Builds on the water unless it can say why the stage or the page suits this subject better, and chooses colours and a typeface for this subject",
+        "Tests each pour alone with seamless.mjs before building the next one",
+        "seamless.mjs and check.mjs pass on the whole film, or every LOOK line is answered",
         "Looks at the handover strips and fixes at least one thing seen there",
         "Invents no users, reviews or statistics"
       ]
@@ -16,7 +16,7 @@
     {
       "query": "This launch video feels AI generated. What is wrong with it? (video.mp4: four scenes, each a title above a screenshot, fades between them)",
       "expected_behavior": [
-        "Runs measure.mjs and pulls stills around each change of scene",
+        "Runs seamless.mjs and measure.mjs and pulls stills around each change of scene",
         "Says that nothing carries the joins, with times",
         "Gives a specific carrier for each join, taken from what is on screen",
         "Does not answer with colour or font preferences first"

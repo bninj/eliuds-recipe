@@ -12,7 +12,7 @@ const WIDE = [6, 3.375], SQUARE = [3.375, 3.375], TALL = [2.7, 4.8], PHONE = [3.
 const SX = WIDE[0] / 2 + GAP + SQUARE[0] / 2, X0 = SX + SQUARE[0] / 2 + GAP + TALL[0] / 2;
 const DAYS = ["M", "T", "W", "T", "F", "S", "S"], WEEK = [0.42, 0.62, 0.34, 0.78, 0.5, 1, 0.66], NEXT = [0.7, 0.4, 0.86, 0.52, 0.94, 0.6, 0.3], RUN = 5;
 const rowZ = (i) => -2.02 + i * 0.8, colX = (i) => X0 + (i - 3) * 1.34, EM = 3.05, letterX = (i) => X0 + ((WORD.letters[i].x + WORD.letters[i].w / 2 - WORD.w / 2) * EM) / 1000;
-const TILE = 1, NX = 30, NZ = 24, NAME_EM = 2.15, NAME_Z = -0.2;
+const TILE = 1, NX = 30, NZ = 24, NAME_EM = 1.32, NAME_Z = -0.2;
 const flight = (u) => 4 * u * (1 - u);
 
 Stage.make({
@@ -48,8 +48,8 @@ Stage.make({
 
     // The field: tiles flush with the floor. The other side of every tile holds its own part of the name.
     const pic = document.createElement("canvas"), k = 150; pic.width = NX * k; pic.height = 8 * k; const x = pic.getContext("2d"); x.scale(k, k); x.fillStyle = PAPER; x.fillRect(0, 0, NX, 8);
-    x.font = `600 ${NAME_EM}px Host`; x.letterSpacing = `${-0.03 * NAME_EM}px`; const whole = x.measureText("Eliud’s recipe").width, before = x.measureText("Eliud").width, through = x.measureText("Eliud’").width, left = NX / 2 - whole / 2, line = 4 + NAME_Z + 0.7;
-    text(x, "Eliud", left, line, NAME_EM, 600, "#0c1822", "left", -0.03); text(x, "s recipe", left + through, line, NAME_EM, 600, "#0c1822", "left", -0.03); text(x, "Motion design, made in code", NX / 2, line + 1.62, 0.62, 480, "#0c1822", "center", -0.015);
+    x.font = `600 ${NAME_EM}px Host`; x.letterSpacing = `${-0.03 * NAME_EM}px`; const whole = x.measureText("ELIUD’s bottle of water").width, before = x.measureText("ELIUD").width, through = x.measureText("ELIUD’").width, left = NX / 2 - whole / 2, line = 4 + NAME_Z + 0.7;
+    text(x, "ELIUD", left, line, NAME_EM, 600, "#0c1822", "left", -0.03); text(x, "s bottle of water", left + through, line, NAME_EM, 600, "#0c1822", "left", -0.03); text(x, "Motion design, made in code", NX / 2, line + 1.62, 0.62, 480, "#0c1822", "center", -0.015);
     s.mark = [X0 - whole / 2 + (before + through) / 2 - 0.015 * NAME_EM, line - 4 - 0.579 * NAME_EM]; const q = MARK.letters[0]; s.quote = C.glyph(q.d, NAME_EM, q.w / 2, -579);
     const tex = new T.CanvasTexture(pic); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 16; tex.generateMipmaps = true; tex.minFilter = T.LinearMipmapLinearFilter;
     const geo = s.slab(TILE, TILE, 0.3, { r: 0.03, edge: 0.02, steps: 1 }); geo.translate(0, -0.15, 0); // turned over about its middle
@@ -57,7 +57,7 @@ Stage.make({
     const cell = new Float32Array(NX * NZ * 2), side = new Float32Array(NX * NZ * 3), hues = [YELLOW, BLUE, RED, WHITE, BLUE, YELLOW].map((c) => new T.Color(c)); s.cells = [];
     for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) { const n = i + j * NX, cx = i - NX / 2 + 0.5, cz = j - NZ / 2 + 0.5, h = hues[(i * 7 + j * 11 + ((i * j) % 5)) % 6]; cell.set([cx, cz], 2 * n); side.set([h.r, h.g, h.b], 3 * n); s.cells.push([X0 + cx, cz]); }
     geo.setAttribute("cell", new T.InstancedBufferAttribute(cell, 2)); geo.setAttribute("side", new T.InstancedBufferAttribute(side, 3));
-    [["Eliud’s recipe", whole, NAME_EM, line - 4 - 0.7], ["Motion design, made in code", 8, 0.62, line - 4 + 1.4]].forEach(([say, w, high, z]) => { const m = s.ink(w, high, () => {}, { sharp: 1, say, high }); m.position.set(X0, 0.01, z); scene.add(m); (s.said ||= []).push(m); }); // empty: they tell the checker where the words are
+    [["ELIUD’s bottle of water", whole, NAME_EM, line - 4 - 0.7], ["Motion design, made in code", 8, 0.62, line - 4 + 1.4]].forEach(([say, w, high, z]) => { const m = s.ink(w, high, () => {}, { sharp: 1, say, high }); m.position.set(X0, 0.01, z); scene.add(m); (s.said ||= []).push(m); }); // empty: they tell the checker where the words are
     s.calm = { value: 0 }; s.gap = { value: 1 }; s.field.material.onBeforeCompile = (m) => { Object.assign(m.uniforms, { pic: { value: tex }, ink: { value: new T.Color(INK) }, paper: { value: new T.Color(PAPER) }, calm: s.calm, wide: s.gap }); m.vertexShader = "attribute vec2 cell;attribute vec3 side;varying vec3 vP,vN,vS;varying vec2 vC;\n" + m.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvP=position;vN=normal;vS=side;vC=cell;");
       m.fragmentShader = "varying vec3 vP,vN,vS;varying vec2 vC;uniform sampler2D pic;uniform vec3 ink,paper;uniform float calm,wide;\n" + m.fragmentShader.replace("#include <map_fragment>", `#include <map_fragment>\nvec2 g=vC+vec2(vP.x,-vP.z)*wide;vec3 under=abs(g.y)<3.99?texture2D(pic,vec2(g.x/${NX}.+.5,.5-g.y/8.)).rgb:paper;diffuseColor.rgb=vN.y>.8?ink:vN.y<-.3?under:mix(vS,paper,calm);`).replace("#include <lights_physical_fragment>", "#include <lights_physical_fragment>\nif(vN.y<-.3){material.specularColor*=.15;material.specularColorBlended*=.15;}"); } // the printed side is matt;
     s.field.castShadow = s.field.receiveShadow = true; s.field.frustumCulled = false; scene.add(s.field);

@@ -1,35 +1,41 @@
-# Eliud's recipe
+# ELIUD's bottle of water
 
-**A motion design skill for coding agents. It makes films that hand over, instead of slides that take turns.**
+**A motion design skill for coding agents. A film is one bottle of water: you pour it from scene to scene, and it never spills.**
 
-![A red block marked Run sits at the dark end of a week. It is carried into the sun, evening falls, and the sunrise writes the name of the app in shadows.](media/sunside.webp)
+![A drop lands as the full stop of a sentence, fills up into a button, pours onto the floor, stands up as a week, runs together into a wave, and turns out to be the water in a bottle.](media/one-drop.webp)
 
-This film is 16 seconds of code: one web page, one camera move, no footage, no video editor, no cuts. Sunside is made up. [Watch it sharp](media/sunside.mp4) or [read how it is built](skills/eliuds-recipe/assets/sunside/film.js).
+This film is 15 seconds of code and one single outline. The water in the last frame is the drop from the first. No footage, no video editor, no cuts, no fades. [Watch it sharp](media/one-drop.mp4) or [read how it is built](skills/eliuds-bottle-of-water/assets/one-drop/film.js).
 
 ## The idea
 
-Most generated videos are flat shapes that stop, cut, and start again. Two things separate the films people remember:
+Generic motion stops, cuts, and starts again. This skill makes the opposite:
 
-**Everything hands over.** Each change of scene is carried by a thing you can point at, while it is still moving. We measured it. In 58 launch films, the picture was moving on both sides of about two in three hard cuts. In 11 videos made from a prompt, that was true of one cut in nine.
+| Water | On screen |
+|---|---|
+| There is always the same amount | One thing is followed from the first frame to the last. It never fades in, and there are never two of it |
+| It takes the shape of its container | The full stop is the button, the button is the page |
+| It keeps its speed | The next move starts before the last one has settled |
+| It has a skin | Things part and join with a neck |
+| It goes calm | When people read, the picture is still |
 
-**Everything is lit.** There is a sun, and you can say where it is. Things have thickness, throw soft shadows, and go in and out of focus. So the skill comes with a small film stage: real light, a real lens and real motion blur, in one web page.
-
-![Three handovers from the film, frame by frame](media/handovers.jpg)
+![Four pours from the film, frame by frame](media/pours.jpg)
 
 ## Install
 
+The repository is private for now, so sign in to GitHub on your computer first.
+
 ```bash
-npx skills add bninj/eliuds-recipe
+npx skills add bninj/eliuds-bottle-of-water
 ```
 
 As a Claude Code plugin:
 
 ```
-/plugin marketplace add bninj/eliuds-recipe
-/plugin install eliuds-recipe@eliuds-recipe
+/plugin marketplace add bninj/eliuds-bottle-of-water
+/plugin install eliuds-bottle-of-water@eliuds-bottle-of-water
 ```
 
-By hand: copy `skills/eliuds-recipe` into `~/.claude/skills/`.
+By hand: copy `skills/eliuds-bottle-of-water` into `~/.claude/skills/`.
 
 To make films it needs Node 20 or newer, ffmpeg, and Playwright:
 
@@ -49,46 +55,50 @@ Ask for what you want in your own words.
 
 > The menus in our app feel cheap when they open. Make the motion better.
 
-You get a plan first, with what carries each scene into the next. Then a film, checked and measured.
+You get a plan first, written as one line from container to container. Then each pour is tested alone. Then you get the film.
 
 ## What is inside
 
 | | |
 |---|---|
-| [`SKILL.md`](skills/eliuds-recipe/SKILL.md) | The five laws and the way of working, from the idea to the three weakest seconds |
-| [`references/`](skills/eliuds-recipe/references) | Short guides, read only when needed: light and lens, handovers, look, timing, words, products, characters, formats, interfaces, the kit |
-| [`assets/stage/`](skills/eliuds-recipe/assets/stage) | The stage: sun, soft shadows, lens, materials and printed words. A bare film to start from |
-| [`assets/starter/`](skills/eliuds-recipe/assets/starter) | The page: a bare flat film for diagrams, type and social clips. `kit.js` has the springs, cameras and shape changes for both |
-| [`assets/sunside/`](skills/eliuds-recipe/assets/sunside) | The film above, complete |
-| [`scripts/check.mjs`](skills/eliuds-recipe/scripts/check.mjs) | Judges a film before it is rendered |
-| [`scripts/look.mjs`](skills/eliuds-recipe/scripts/look.mjs) | Lays out every handover, frame by frame |
-| [`scripts/render.mjs`](skills/eliuds-recipe/scripts/render.mjs) | Renders with real motion blur: every frame is many quick pictures, averaged |
-| [`scripts/measure.mjs`](skills/eliuds-recipe/scripts/measure.mjs) | Compares any video with 86 launch and studio films |
+| [`SKILL.md`](skills/eliuds-bottle-of-water/SKILL.md) | The six laws and the way of working, from the idea to the three weakest seconds |
+| [`references/water.md`](skills/eliuds-bottle-of-water/references/water.md) | How to pour, split, join, follow and go under water |
+| [`references/`](skills/eliuds-bottle-of-water/references) | Short guides, read only when needed: handovers, look, timing, words, products, characters, formats, interfaces, light and lens |
+| [`assets/water/`](skills/eliuds-bottle-of-water/assets/water) | The liquid kit and a bare film to start from |
+| [`assets/one-drop/`](skills/eliuds-bottle-of-water/assets/one-drop) | The film above, complete |
+| [`assets/stage/`](skills/eliuds-bottle-of-water/assets/stage) | A small 3D set with sun, soft shadows and a lens, for films that need a real place. [Sunside](media/sunside.mp4) was made on it |
+| [`scripts/seamless.mjs`](skills/eliuds-bottle-of-water/scripts/seamless.mjs) | Finds every moment where the water breaks, in a film or in any video |
+| [`scripts/check.mjs`](skills/eliuds-bottle-of-water/scripts/check.mjs) | Reads the words and the handovers for you before you render |
+| [`scripts/render.mjs`](skills/eliuds-bottle-of-water/scripts/render.mjs) | Renders with real motion blur: every frame is many quick pictures, averaged |
 
-## The checker
+## Is it seamless?
 
-It does not trust good intentions. It walks through the film and looks for the signs of a template. For example:
+`seamless.mjs` watches a film 60 frames a second and gives the time of every break:
 
 ```
-ok   Every handover is carried, and still moving: 3 of them
-ok   Nothing fades in from nowhere
-LOOK Things do not all arrive the same way
-       5 things arrive the same way (fades and slides up): #title 0.4 s, #card1 1.0 s, #card2 1.1 s, ...
-LOOK Lines can be read twice
-       "Get paid while you sleep" can be read for 1.1 s. 5 words need 2.2 s.
-LOOK Words do not overlap
-       "Invoices" and "Sent today" sit on each other from 6.2 s, for 2.1 s
+LOOK No cuts and no pops
+       1.50 s: the picture jumps
+LOOK No stop and start in the middle of a move
+       4.27 s: it stops for 0.03 s and starts again. Overlap the two moves
+ok   Nothing starts at full speed
+ok   Never an empty picture
+ok   Never two pictures at once
+ok   The water never vanishes: on screen from the first frame to the last
 ```
 
-It cannot see beauty. The skill makes the agent open the pictures and look as well.
+It is tested both ways. [`tests/`](tests) holds six small liquid moves that must all pass, and six small films that are wrong on purpose and must all be caught:
+
+```bash
+node tests/run.mjs
+```
 
 ## Good to know
 
-- The agent sees stills, not playback. Watch the film yourself before you post it.
-- The stage is slow without a graphics card. This film took about an hour on a small server with four processor cores. Drafts take a few minutes.
-- The measured ranges are a guide from one study in December 2026, not a law.
+- The agent sees stills and measurements, not playback. Watch the film yourself before you post it.
+- A clean outline is not the same as a good idea. The skill makes the agent look at the pictures as well.
+- A flat film renders in a few minutes on a small computer. A film on the stage takes much longer without a graphics card.
 - It is made for films from code. It does not edit footage or generate video with AI.
 
 ## Licence
 
-[MIT](LICENSE). The stage includes [three.js](https://threejs.org), also MIT. Sunside uses Host Grotesk, under the [Open Font License](skills/eliuds-recipe/assets/sunside/FONT-LICENSE.txt). No footage or artwork from the films we studied is in this repository.
+[MIT](LICENSE). The stage includes [three.js](https://threejs.org), also MIT. The films use Host Grotesk, under the [Open Font License](skills/eliuds-bottle-of-water/assets/one-drop/FONT-LICENSE.txt). No footage or artwork from other films is in this repository.

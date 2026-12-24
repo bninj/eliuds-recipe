@@ -1,5 +1,13 @@
 {
-  "name": "eliuds-recipe",
-  "owner": { "name": "Eliud" },
-  "plugins": [{ "name": "eliuds-recipe", "source": "./", "description": "Seamless motion design in code that looks designed, not generated." }]
+  "name": "eliuds-bottle-of-water",
+  "owner": {
+    "name": "ELIUD"
+  },
+  "plugins": [
+    {
+      "name": "eliuds-bottle-of-water",
+      "source": "./",
+      "description": "Seamless, liquid motion design in code. One thing, poured from scene to scene."
+    }
+  ]
 }

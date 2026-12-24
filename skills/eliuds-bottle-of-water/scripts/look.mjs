@@ -6,7 +6,7 @@ import fs from "fs"; import { open, usage } from "./browser.mjs";
 const [dir, out, ...rest] = process.argv.slice(2);
 if (!dir || !out || !rest.length) usage("node look.mjs <film folder> <out.jpg> <moments...> [--cols 5] | handovers");
 const { browser, page, film, errors } = await open(dir), [W, H] = film.size;
-const c = rest.indexOf("--cols"); const q = rest.indexOf("--samples"), quick = q < 0 ? undefined : +rest.splice(q, 2)[1]; let cols = c < 0 ? 5 : +rest.splice(c, 2)[1], times;
+const flag = (k) => { const i = rest.indexOf(k); return i < 0 ? undefined : +rest.splice(i, 2)[1]; }, quick = flag("--samples"); let cols = flag("--cols") ?? 5, times;
 if (rest[0] === "handovers") { cols = 7; times = film.handovers.flatMap((h) => [-3, -2, -1, 0, 1, 2, 3].map((d) => h.at + (d / 6) * (h.secs || 0.9))); }
 else {
   times = rest.flatMap((s) => { const [a, b, step] = s.split(":").map(Number); if (b === undefined) return [a]; const r = []; for (let t = a; t <= b + 1e-6; t += step || 0.1) r.push(t); return r; });

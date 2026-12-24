@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<title>One drop</title>
+<style>
+  @font-face { font-family: Host; src: url(host-grotesk.woff2) format("woff2"); font-weight: 300 800; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; background: #f5f7f8; font-family: Host; font-weight: 600; color: #0b1c2c; }
+  svg.film, .words { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .line { font-size: 190px; letter-spacing: -0.045em; line-height: 1; white-space: nowrap; width: max-content; }
+  .wet { color: #fff; }
+  #label { position: absolute; left: 0; top: 0; padding: 0 60px; font-size: 92px; letter-spacing: -0.03em; line-height: 190px; color: #fff; white-space: nowrap; }
+</style>
+<svg class="film" id="back" viewBox="0 0 1920 1080"><g id="glass"></g></svg>
+<div class="words" id="dry"></div>
+<svg class="film" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1080"><stop offset="0" stop-color="#3D8BFF" /><stop offset="1" stop-color="#0A4FD6" /></linearGradient>
+    <filter id="far" x="-50%" y="-50%" width="200%" height="220%"><feGaussianBlur stdDeviation="26" /></filter>
+  </defs>
+  <path id="shade" fill="#0A4FD6" filter="url(#far)" />
+  <path id="water" fill="url(#blue)" />
+  <g id="days"></g>
+  <g id="front"></g>
+</svg>
+<div class="words" id="wet"></div>
+<div id="label">Pour</div>
+<script src="kit.js"></script>
+<script src="water.js"></script>
+<script src="film.js"></script>
+</html>

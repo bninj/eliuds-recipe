@@ -27,6 +27,7 @@
 | What is moving | Use | Why |
 |---|---|---|
 | A camera, a thing in flight | `ease.travel` | Fastest at 44% of the way, then a long settle. In template films moves are fastest at about 27%, which feels like being shoved |
+| Anything poured from one shape into another | `Water.body`, or `Water.flow(t, secs, bounce)` | It leaves gently and its speed carries over into the next pour |
 | A thing that lands | `spring(t, 3, 0.75)` | Weight |
 | A thing leaving | `ease.leave` | It speeds up. Nothing slows down on its way out |
 | Colour and light | `ease.soft` | No weight |

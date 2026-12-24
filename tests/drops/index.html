@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<title>Six small tests</title>
+<style>
+  @font-face { font-family: Host; src: url(../../skills/eliuds-bottle-of-water/assets/one-drop/host-grotesk.woff2) format("woff2"); font-weight: 300 800; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; background: #f5f7f8; font-family: Host; font-weight: 600; color: #0b1c2c; }
+  svg.film, .words { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .line { font-size: 170px; letter-spacing: -0.045em; line-height: 1; white-space: nowrap; width: max-content; }
+  #label { position: absolute; left: 0; top: 0; font-size: 84px; letter-spacing: -0.03em; line-height: 180px; padding: 0 50px; color: #fff; white-space: nowrap; }
+</style>
+<svg class="film" viewBox="0 0 1920 1080"><g id="under"></g><path id="water" fill="#1668E3" /><g id="over"></g></svg>
+<div class="words" id="words"></div>
+<div id="label">Save</div>
+<script src="../../skills/eliuds-bottle-of-water/assets/water/kit.js"></script>
+<script src="../../skills/eliuds-bottle-of-water/assets/water/water.js"></script>
+<script src="film.js"></script>
+</html>

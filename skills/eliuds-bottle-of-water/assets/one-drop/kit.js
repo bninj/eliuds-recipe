@@ -1,4 +1,4 @@
-/* Eliud's recipe: the film kit. One picture = one function of time.
+/* ELIUD's bottle of water: the film kit. One picture = one function of time.
    Film.make({ size, duration, handovers, draw }) registers the film. Everything else is maths and type. */
 (function (g) {
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -105,8 +105,8 @@
     b.l.forEach((q) => { if (back[q.word] !== undefined || q.c === " ") return show(q.el, 0); const p = seg(t, t0 + secs * 0.45 + (q.x - b.words[q.word].x) / 1500, t0 + secs + (q.x - b.words[q.word].x) / 1500); show(q.el, clamp(p * 4)); q.el.style.color = mix(glow || ink, ink, p); });
   };
 
-  const make = ({ size = [1920, 1080], duration, handovers = [], draw }) => {
-    g.__film = { size, duration, handovers };
+  const make = ({ size = [1920, 1080], duration, handovers = [], water, draw }) => {
+    g.__film = { size, duration, handovers, water };
     g.__render = (t) => draw(clamp(t, 0, duration));
     const q = new URLSearchParams(location.search);
     if (navigator.webdriver || q.has("still")) { g.__render(+q.get("still") || 0); return; }
